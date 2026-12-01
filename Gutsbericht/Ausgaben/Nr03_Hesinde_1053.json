@@ -1,0 +1,130 @@
+{
+  "nr": 3,
+  "monat": "Hesinde",
+  "jahr": "1053 BF",
+  "titel": "Bericht über das Rittergut Falkenstein im Monat der Hesinde",
+  "verfasser": "Aufgezeichnet von der Schreibstube zu Falkenstein",
+  "anrede": "Euer Wohlgeboren,",
+  "einleitung": "mit der Hesinde ist der erste Schnee auf den Kaltentann gefallen. Die Weststraße ist still geworden, in den Dörfern rückt man an die Herdfeuer, und die Arbeit verlagert sich von den Feldern in Schmiede, Stall und Stube. Da aus dem Boron keine Weisung kam, hat die Schreibstube nach ihrem Rat gehandelt: Der Steinmetz wurde gerufen, die Burgschmiede schmiedet Hochfeld einen Pflug, und im Stall der Herberge wacht nachts ein Knecht. Was daraus wurde, sei hier verzeichnet.",
+  "ereignisse": [
+    {
+      "titel": "Der Steinmetz an der Mühle",
+      "art": "gemischt",
+      "text": "Ein Steinmetz aus der Mark hat den gesprungenen Läuferstein besehen. Sein Urteil: Die Klammern halten über den Winter, wenn der Müller langsam mahlt, aber ein neuer Läufer muss her. Einen passenden Stein schätzt er samt Fuhre auf etwa 120 S; brechen und bringen lässt er sich erst nach der Schneeschmelze. Werold hat dem Gespräch zugehört und es in Silberbach weitererzählt, ehe die Schreibstube es tun konnte. Die Leute murren weniger, seit sie wissen, woran sie sind.",
+      "wirkungen": [
+        {"bereich": "Steinmühle", "richtung": "o", "notiz": "Schätzung liegt vor, Stein noch nicht bestellt"},
+        {"bereich": "Bevölkerung und Stimmung", "richtung": "+", "notiz": "Silberbach weiß, woran es ist"},
+        {"bereich": "Kasse und Finanzen", "richtung": "-", "betrag": -10, "notiz": "Reise und Lohn des Steinmetzen"}
+      ]
+    },
+    {
+      "titel": "Ein Pflug für Hochfeld",
+      "art": "gut",
+      "text": "In der Burgschmiede wird an einem neuen Pflug gearbeitet; Schar und Sech sind schon geschmiedet, bis zur Peraine soll er fertig sein. Als die Hochfelder davon hörten, brachten zwei Köhler ungefragt einen Wagen Holzkohle für die Esse herauf. Hildeburg ließ ausrichten, so halte man es in Hochfeld: Wer gibt, dem wird gegeben. Der Ärger über die gezeichneten Tannen ist darüber verflogen.",
+      "wirkungen": [
+        {"bereich": "Felder und Ernte", "richtung": "+", "notiz": "Pflug für das Frühjahr in Arbeit"},
+        {"bereich": "Forst und Köhlerei", "richtung": "+", "notiz": "Köhler versöhnt, Kohle für die Esse"},
+        {"bereich": "Bevölkerung und Stimmung", "richtung": "+", "notiz": "Hochfeld sieht, dass der Rat gehört wurde"},
+        {"bereich": "Kasse und Finanzen", "richtung": "-", "betrag": -15, "notiz": "Eisen für den Pflug"}
+      ]
+    },
+    {
+      "titel": "Wasser im zweiten Nebenstollen",
+      "art": "schlecht",
+      "text": "Die Bergleute, die den Eingang am Kaltentann im Auge behalten, melden, dass die Wasserader im zweiten Nebenstollen steigt, seit Regen und erster Schnee in den Berg sickern. Der Hauptstollen ist trocken, doch das Wasser steht im Nebenstollen nun knöcheltief. Ob die Pumpanlage, die das Gutachten verlangt, im Kostenrahmen der Kanzlei enthalten ist, steht in Eurem Schreiben an Seine Erlaucht, das noch zur Absendung bereitliegt.",
+      "wirkungen": [
+        {"bereich": "Bergbau Kaltentann", "richtung": "-", "notiz": "Wasser steigt im Nebenstollen"},
+        {"bereich": "Beziehungen", "richtung": "o", "notiz": "Frage nach der Pumpe an die Kanzlei offen"},
+        {"bereich": "Steinbruch (Kalkstein)", "richtung": "o", "notiz": "die Bergleute prüfen, ob Bruchsteine zum Dämmen taugen"}
+      ]
+    },
+    {
+      "titel": "Schnee auf der Weststraße",
+      "art": "schlecht",
+      "text": "Mit dem ersten Schnee sind die Wagen auf der Großen Weststraße selten geworden; an manchen Tagen zieht kein einziger Händler durch Silberbach. Der Wegzoll bringt wenig, und in der Herberge sitzen außer den drei Bergleuten kaum Gäste. Der Wirt ist dennoch versöhnt: Sein Knecht wacht nachts im Stall auf Kosten des Gutes, und das hat sich unter den Fuhrleuten herumgesprochen. Vom gestohlenen Pferd hat man nichts mehr gehört.",
+      "wirkungen": [
+        {"bereich": "Herberge und Weststraße", "richtung": "-", "notiz": "Winterstille, wenig Wegzoll"},
+        {"bereich": "Sicherheit und Wehr", "richtung": "+", "notiz": "Nachtwache im Stall"},
+        {"bereich": "Kasse und Finanzen", "richtung": "-", "betrag": -4, "notiz": "Nachtwache im Stall"}
+      ]
+    },
+    {
+      "titel": "Das neue Dach im Schnee",
+      "art": "gut",
+      "text": "Der Schnee hat sich zwei Handbreit hoch auf den Rundturm gelegt, und das neue Dach trägt ihn ohne einen Tropfen. Die Waffenknechte halten ihre Übung im Burghof trotz Kälte, und zur monatlichen Aufgebotsübung kamen neun Männer durch den Schnee. Holz für die Burg ist genug eingebracht; der Windbruch vom Travia wärmt nun die Wachstube.",
+      "wirkungen": [
+        {"bereich": "Burg und Befestigung", "richtung": "+", "notiz": "Dach hält dem Schnee stand"},
+        {"bereich": "Sicherheit und Wehr", "richtung": "o", "notiz": "Aufgebot übt auch im Winter, etwas schwächer"},
+        {"bereich": "Forst und Köhlerei", "richtung": "o", "notiz": "Brennholz reicht"}
+      ]
+    }
+  ],
+  "bereiche": [
+    {"name": "Kasse und Finanzen", "vorher": 4, "nachher": 4, "lage": "Winter bringt wenig Zoll; Reserve unberührt"},
+    {"name": "Felder und Ernte", "vorher": 3, "nachher": 3, "lage": "Winterruhe; neuer Pflug für Hochfeld in Arbeit"},
+    {"name": "Steinmühle", "vorher": 2, "nachher": 2, "lage": "geklammert, Schätzung für neuen Läufer liegt vor"},
+    {"name": "Forst und Köhlerei", "vorher": 3, "nachher": 3, "lage": "Köhler versöhnt, Brennholz reicht"},
+    {"name": "Steinbruch (Kalkstein)", "vorher": 2, "nachher": 2, "lage": "brach, unter Schnee"},
+    {"name": "Bergbau Kaltentann", "vorher": 3, "nachher": 3, "lage": "Wasser im Nebenstollen steigt; nicht freigegeben"},
+    {"name": "Herberge und Weststraße", "vorher": 4, "nachher": 4, "lage": "Winterstille, Stall bewacht"},
+    {"name": "Burg und Befestigung", "vorher": 4, "nachher": 4, "lage": "neues Dach trägt den Schnee"},
+    {"name": "Sicherheit und Wehr", "vorher": 3, "nachher": 3, "lage": "Nachtwache im Stall, Übung auch im Schnee"},
+    {"name": "Bevölkerung und Stimmung", "vorher": 3, "nachher": 3, "lage": "beide Dörfer ruhiger, Hochfeld zufrieden"},
+    {"name": "Beziehungen", "vorher": 4, "nachher": 4, "lage": "drei Schreiben an Mitspieler liegen unversandt bereit"}
+  ],
+  "kasse": {
+    "zeilen": [
+      ["Tageskraft (30 Tage zu 9 S)", "+270 S"],
+      ["Bergleute im Winterquartier", "−12 S"],
+      ["Ereignisse des Monats", "−29 S"],
+      ["Frei verfügbar in der Hesinde", "229 S"]
+    ],
+    "reserve": "8.050 S (unverändert)"
+  },
+  "entscheidungen": [
+    {
+      "frage": "Wird der neue Mühlstein bestellt?",
+      "empfehlung": 0,
+      "optionen": [
+        {"label": "Jetzt bestellen", "folge": "Etwa 120 S aus der Reserve, der Stein kommt nach der Schneeschmelze. Werold und Silberbach sind zufrieden, die Mühle läuft ab Peraine wieder voll."},
+        {"label": "Erst im Frühjahr entscheiden", "folge": "Keine Kosten jetzt. Der Steinmetz nimmt womöglich andere Aufträge an, und die Mühle bleibt länger langsam."},
+        {"label": "Gebrauchten Stein suchen", "folge": "Billiger, aber ungewiss. Der Wirt hört sich an der Straße um; Werold zweifelt, ob ein fremder Stein taugt."}
+      ]
+    },
+    {
+      "frage": "Was geschieht mit dem Wasser im Nebenstollen?",
+      "empfehlung": 0,
+      "optionen": [
+        {"label": "Abflussrinne schlagen", "folge": "Die drei Bergleute schlagen eine Rinne, etwa 8 S für Werkzeug. Das Wasser sinkt; gefördert wird nicht. Die Bergleute sind stolz auf die Arbeit."},
+        {"label": "Auf die Kanzlei warten", "folge": "Keine Kosten. Das Wasser steigt bis zur Schneeschmelze weiter. Die Frage nach der Pumpe steht im Schreiben an Seine Erlaucht."},
+        {"label": "Nebenstollen verdämmen", "folge": "Die Bergleute mauern den Nebenstollen mit Bruchstein zu, etwa 5 S. Das Wasser bleibt draußen, aber die Ader dort ist vorerst verschlossen."}
+      ]
+    },
+    {
+      "frage": "Wie nutzt Varion die langen Hesindeabende?",
+      "empfehlung": 0,
+      "optionen": [
+        {"label": "Winterschule der Schreibstube", "folge": "Der Schreiber lehrt Kinder aus beiden Dörfern Buchstaben und Zahlen, etwa 3 S für Kerzen und Tafeln. Werold und Hildeburg sind Euch dafür gewogen."},
+        {"label": "Erzählabend auf der Burg", "folge": "Hildeburg erzählt auf der Burg von den alten Herren zu Falkenstein. Sie fühlt sich geehrt, und Varion hört Geschichten seines Hauses."},
+        {"label": "Nichts Besonderes", "folge": "Keine Kosten. Der Winter geht still vorüber."}
+      ]
+    }
+  ],
+  "ausblick": [
+    "Die Schreiben an Seine Erlaucht (Kosten der Abstützung), an den Junker von Elzwalde (Vertragsentwurf) und an den Ritter von Markwacht (Pferdedieb) liegen weiter zur Absendung bereit.",
+    "Im Firun wird der Winter hart; Futter für das Vieh und Holz für die Dörfer sind im Auge zu behalten.",
+    "Der Pflug für Hochfeld soll bis zur Peraine fertig sein."
+  ],
+  "schluss": "Gegeben zu Falkenstein, am Ende des Monats der Hesinde, im Jahre 1053 nach dem Fall Bosparans. Hesinde schenke Euch Weisheit für die stillen Monde.",
+  "schreiben": [],
+  "fest": {
+    "name": "Hesindeabende",
+    "text": "Wenn in der Hesinde die Nächte am längsten werden, sitzt man in beiden Dörfern reihum in einer Stube beisammen; die Frauen spinnen, die Männer flicken Gerät, und wer etwas weiß, erzählt. In Hochfeld führte Hildeburg das Wort, wie es ihr zukommt, und erzählte vom letzten Herrn des alten Stammes, der jeden Winter Äpfel ins Dorf habe bringen lassen. Ob das so war, kann keiner mehr sagen, aber man sah dabei zur Burg hinauf."
+  },
+  "geruechte": [
+    {"quelle": "Herberge zum Silberbach", "text": "Die Bergleute sagen, Wasser, das im Winter steigt, komme von weit oben im Berg. Einer meint, irgendwo im Kaltentann müsse eine alte Kammer liegen, die vollgelaufen sei."},
+    {"quelle": "Silberbach, am Mühlbach", "text": "Der Steinmetz soll beim Bier gesagt haben, so ein Läuferstein springe nicht von allein; er habe zu lange schief gelegen. Wer ihn schief gelegt hat, sagt er nicht."},
+    {"quelle": "Hochfeld, in der Spinnstube", "text": "Die alten Frauen erzählen, in Wintern mit frühem Schnee habe man früher am Kaltentann Licht im Berg gesehen. Die jungen glauben es nicht, schauen aber trotzdem hin."},
+    {"quelle": "Weststraße", "text": "Ein Fuhrmann, der als letzter vor dem Schnee durchkam, will das gestohlene Pferd mit der weißen Blesse weiter im Norden vor einem Karren gesehen haben. Wo genau, weiß er nicht mehr."}
+  ]
+}

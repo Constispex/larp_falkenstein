@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bericht über das Rittergut Falkenstein im Monat der Hesinde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --tinte: #2b1d10; --rot: #7a1c12; --gold: #a07a2c; --rand: #c9ad78; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #efe0bc; }
+  body { padding: 0 22mm; font-family: "IM Fell English", "Palatino Linotype", Georgia, serif; color: var(--tinte); font-size: 11.6pt; line-height: 1.42; }
+  /* Pergament und Rahmen: position fixed wiederholt sich auf jeder gedruckten Seite */
+  .pergament { position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(ellipse at 15% 8%, rgba(255,250,235,.8), transparent 50%),
+      radial-gradient(ellipse at 88% 92%, rgba(150,110,50,.25), transparent 55%),
+      radial-gradient(ellipse at 92% 10%, rgba(140,100,40,.14), transparent 40%),
+      #efe0bc; }
+  .rahmen { position: fixed; inset: 9mm; border: 1.6pt solid var(--rand); pointer-events: none; }
+  .rahmen::before { content: ""; position: absolute; inset: 2.6mm; border: .6pt solid var(--rand); }
+  .rahmen::after { content: "❦"; position: absolute; top: -3mm; left: 50%; transform: translateX(-50%); background: #f0e2c0; padding: 0 3mm; color: var(--gold); font-size: 14pt; line-height: 1; }
+  /* Kopf- und Fußabstand je Seite über wiederholte Tabellenkopf- und -fußzeilen */
+  table.seite { width: 100%; border-collapse: collapse; font-size: inherit; }
+  table.seite > thead td { height: 19mm; padding: 0; border: 0; }
+  table.seite > tfoot td { height: 17mm; padding: 0; border: 0; }
+  table.seite > tbody > tr > td { padding: 0; border: 0; }
+  .neue-seite { break-before: page; }
+  .kopf { text-align: center; margin-bottom: 5mm; }
+  svg.wappen { width: 15mm; height: 18mm; display: block; margin: 0 auto 1.5mm; }
+  .mark { font-family: "IM Fell English SC", serif; letter-spacing: .18em; font-size: 9.5pt; color: var(--gold); }
+  h1 { font-family: "UnifrakturMaguntia", serif; font-weight: normal; color: var(--rot); font-size: 30pt; margin: 2mm 0 0; line-height: 1.05; }
+  h1.klein { font-size: 24pt; }
+  .unter { font-style: italic; font-size: 12.5pt; margin-top: 1.5mm; }
+  .zier { color: var(--gold); letter-spacing: .5em; margin: 2mm 0 1mm; }
+  .verfasser { font-family: "IM Fell English SC", serif; font-size: 9.5pt; letter-spacing: .08em; }
+  .anrede { font-style: italic; margin: 4mm 0 1mm; }
+  .einleitung { text-align: justify; }
+  .initial { float: left; font-family: "UnifrakturMaguntia", serif; color: var(--rot); font-size: 40pt; line-height: .8; margin: 1.5mm 2mm 0 0; }
+  h2 { font-family: "IM Fell English SC", serif; font-weight: normal; color: var(--rot); text-align: center; font-size: 14pt; letter-spacing: .12em; margin: 4.5mm 0 1.5mm; }
+  h2 { break-after: avoid; }
+  h2::before, h2::after { content: " ✦ "; color: var(--gold); font-size: 10pt; }
+  .ereignis { margin: 0 0 3.2mm; padding-left: 3.5mm; border-left: 2pt solid var(--rand); break-inside: avoid; }
+  .ereignis.gut { border-left-color: #6f7a3a; }
+  .ereignis.schlecht { border-left-color: var(--rot); }
+  .ereignis.gemischt { border-left-color: var(--gold); }
+  .ereignis h3 { margin: 0 0 .8mm; font-size: 12.5pt; font-weight: normal; }
+  .ereignis h3 .nr { font-family: "UnifrakturMaguntia", serif; color: var(--rot); }
+  .art { font-family: "IM Fell English SC", serif; font-size: 8.5pt; letter-spacing: .1em; color: var(--gold); margin-left: 1.5mm; }
+  .ereignis p { margin: 0 0 1mm; text-align: justify; }
+  ul.wirk { list-style: none; margin: 0; padding: 0; font-size: 9.6pt; columns: 2; column-gap: 6mm; }
+  ul.wirk li { break-inside: avoid; }
+  .pf { font-size: 8pt; }
+  .pf.\+ { color: #4f6a1f; } .pf.- { color: var(--rot); } .pf.o { color: var(--gold); }
+  table.bereiche { width: 100%; border-collapse: collapse; font-size: 9.8pt; break-inside: avoid; }
+  table.bereiche th { font-family: "IM Fell English SC", serif; font-weight: normal; color: var(--rot); border-bottom: 1pt solid var(--rand); text-align: left; padding: 1mm 1.5mm; }
+  table.bereiche td { padding: .9mm 1.5mm; border-bottom: .4pt dotted var(--rand); vertical-align: top; }
+  td.pfe { white-space: nowrap; font-size: 8.5pt; color: var(--gold); }
+  td.stufe { white-space: nowrap; color: var(--rot); font-size: 9pt; }
+  td.stufe small { color: var(--tinte); font-style: italic; }
+  table.kasse { margin: 1mm auto 0; border-collapse: collapse; font-size: 11pt; }
+  table.kasse td { padding: .6mm 4mm; border-bottom: .4pt dotted var(--rand); }
+  table.kasse td:last-child { text-align: right; }
+  table.kasse tr:last-child td { color: var(--rot); border-bottom: 0; }
+  .reserve { text-align: center; margin-top: 1.5mm; }
+  .reserve b { color: var(--rot); }
+  .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; break-inside: avoid; }
+  .zwei ul { margin: 0; padding-left: 5mm; }
+  section.fest { margin: 0 0 2mm; padding: 2mm 4mm; border: .6pt solid var(--rand); border-radius: 1mm; background: rgba(255,250,235,.35); break-inside: avoid; }
+  section.fest h3 { margin: 0 0 .8mm; font-family: "UnifrakturMaguntia", serif; font-weight: normal; color: var(--rot); font-size: 14pt; }
+  section.fest p { margin: 0; text-align: justify; font-style: italic; }
+  p.beilage { clear: both; text-align: center; font-family: "IM Fell English SC", serif; color: var(--rot); font-size: 10pt; margin: 2mm 0 0; }
+  p.hinweis { text-align: center; font-style: italic; font-size: 9.5pt; margin: 0 0 1.5mm; color: #6b5636; }
+  ul.geruechte { list-style: none; padding: 0; margin: 0; }
+  ul.geruechte li { margin-bottom: 1.4mm; padding-left: 5mm; text-indent: -5mm; break-inside: avoid; }
+  ul.geruechte li::before { content: "❧ "; color: var(--gold); }
+  span.quelle { font-family: "IM Fell English SC", serif; color: var(--rot); }
+  ul.entscheid { list-style: none; padding: 0; margin: 0; }
+  ul.entscheid li.frage { margin-bottom: 2mm; break-inside: avoid; }
+  ol.optionen { list-style: none; padding-left: 5mm; margin: .5mm 0 0; font-size: 10pt; }
+  ol.optionen li { margin-bottom: .4mm; }
+  ol.optionen b { color: var(--rot); font-weight: normal; font-family: "IM Fell English SC", serif; }
+  ul.ausblick { margin: 0; padding-left: 5mm; columns: 1; }
+  .schluss { text-align: center; font-style: italic; margin-top: 6mm; padding-left: 23mm; }
+  .ot { clear: both; }
+  .siegel {
+    float: right; margin: 4mm 0 2mm 5mm; width: 18mm; height: 18mm; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #b8382a, #7a1c12 60%, #5a120b);
+    color: #f1d9b0; font-family: "UnifrakturMaguntia", serif; font-size: 18pt;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 1.5mm rgba(122,28,18,.25);
+  }
+  .ot { margin-top: 3mm; font-size: 7.5pt; color: #7d6747; font-family: Georgia, serif; }
+  .legende { font-size: 8.5pt; text-align: center; color: #6b5636; margin-top: 2mm; }
+  .schreiben p { text-align: justify; }
+  .gruss { margin-top: 6mm; font-style: italic; }
+  .unterschrift { margin-top: 12mm; width: 80mm; font-size: 10.5pt; }
+  .linie { border-top: .8pt solid var(--tinte); margin-bottom: 1mm; }
+</style>
+</head>
+<body>
+<div class="pergament"></div><div class="rahmen"></div>
+<table class="seite"><thead><tr><td></td></tr></thead><tfoot><tr><td></td></tr></tfoot><tbody><tr><td><div>
+  <div class="kopf">
+    <!-- Wappen Falkenstein (Constantin, 28.10.2026): geviert blau-silber mit einem Falken (Korrektur: kein Karomuster). Reihenfolge der Felder (hier 1 und 4 blau) und Farbe des Falken nicht festgelegt. Farbe des Falken nicht festgelegt, hier dunkel. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" class="wappen" aria-label="Wappen Falkenstein: geviert blau-silber, ein Falke" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiYmZhOTNjNi0zYTJjLTRlODItOWEwOC00YzA1NjdjYzljZjAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIV7zUpMlkgYJhJ8Zvhzhd0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZWFkNTg3ZS01ODk3LTQ5NmQtYTcwMC00ZjE1ZjQxYjE3M2VscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomwzdE3FFqIZiCcn+0dGqcQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWwNw/jm27d83GwnR0GJGS2aEUhiuPsMazAjinF1v2mqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFwVXhXgxqZZjksH4o1+72MAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIISmKF09KjsJRaa+aYOBaQ41gB9H0hxVj7SR1Bw6gq+LZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQHHZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmJiZmE5M2M2LTNhMmMtNGU4Mi05YTA4LTRjMDU2N2NjOWNmMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMzMGVjYjQ3LTFiNDQtNDRhZC1iYTYwLWU2ZDliOWY2Y2Q2YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBbA3D+Obbt3zcbCdHQYkZLZoRSGK4+wxrMCOKcXW/aaqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgggP0VYu+K5fDJ754In7+/TCJqDZ+/gvSuianbt6TNiOmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggGwyQ64CVEsIrzjX46nMN6hVm9XjMt5olUQ20em2I/rd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMN0yNFiZDL1KrSGfXU/Yedq5ah1jFF4JV2BUF+fQT8Rcz2WGHVtzuJ/SbyA1uxuS5pVpFmanb/BjgLsIL7Yfs0=</c2pa:manifest></metadata>
+<defs>
+<clipPath id="schild"><path d="M5 5 H95 V55 C95 88 72 106 50 115 C28 106 5 88 5 55 Z"/></clipPath></defs>
+<g clip-path="url(#schild)"><rect x="0" y="0" width="50" height="55" fill="#2b4f8c"/><rect x="50" y="0" width="50" height="55" fill="#e9e6df"/><rect x="0" y="55" width="50" height="65" fill="#e9e6df"/><rect x="50" y="55" width="50" height="65" fill="#2b4f8c"/></g>
+<g clip-path="url(#schild)"><g fill="#2a1a10" stroke="#e9e6df" stroke-width="1.4" stroke-linejoin="round">
+  <!-- Körper und Flügel, aufrecht sitzend, Blick nach heraldisch rechts (Betrachter links) -->
+  <path d="M44 20
+           C50 17 57 19 59 25
+           C60 29 59 32 57 35
+           C63 40 67 49 67 60
+           C67 71 63 80 57 86
+           L63 104 L55 99 L52 106 L49 98 L45 104 L44 90
+           C38 86 34 79 33 70
+           C32 60 35 50 40 43
+           C40 40 39 37 38 35
+           L33 37 C32 34 33 31 36 30
+           L35 27 C37 23 40 21 44 20 Z"/>
+  <!-- Flügelkante -->
+  <path d="M56 40 C61 52 61 70 55 86" fill="none" stroke="#e9e6df" stroke-width="1.2"/>
+  <path d="M55 52 L60 50 M56 60 L61 58 M56 68 L61 67 M55 76 L60 76" fill="none" stroke="#e9e6df" stroke-width="0.9"/>
+  <!-- Bartstreif und Auge -->
+  <path d="M42 28 C41 32 41 35 43 37" fill="none" stroke="#e9e6df" stroke-width="1.3"/>
+  <circle cx="43" cy="26" r="1.7" fill="#e9e6df" stroke="none"/>
+  <!-- Fänge -->
+  <path d="M41 92 L36 97 M41 92 L39 99 M47 93 L44 99" fill="none" stroke="#2a1a10" stroke-width="2.2" stroke-linecap="round"/>
+</g>
+</g>
+<path d="M5 5 H95 V55 C95 88 72 106 50 115 C28 106 5 88 5 55 Z" fill="none" stroke="#2a1a10" stroke-width="2.5"/></svg>
+
+    <div class="mark">Haus Falkenstein · Markgrafschaft Freiberg</div>
+    <h1>Chronik des Gutes</h1>
+    <div class="unter">Bericht über das Rittergut Falkenstein im Monat der Hesinde</div>
+    <div class="zier">✦ ✦ ✦</div>
+    <div class="verfasser">Ausgabe 3 · Monat Hesinde · 1053 BF · Aufgezeichnet von der Schreibstube zu Falkenstein</div>
+  </div>
+
+  <p class="anrede">Euer Wohlgeboren,</p>
+  <p class="einleitung"><span class="initial">M</span>it der Hesinde ist der erste Schnee auf den Kaltentann gefallen. Die Weststraße ist still geworden, in den Dörfern rückt man an die Herdfeuer, und die Arbeit verlagert sich von den Feldern in Schmiede, Stall und Stube. Da aus dem Boron keine Weisung kam, hat die Schreibstube nach ihrem Rat gehandelt: Der Steinmetz wurde gerufen, die Burgschmiede schmiedet Hochfeld einen Pflug, und im Stall der Herberge wacht nachts ein Knecht. Was daraus wurde, sei hier verzeichnet.</p>
+
+  <h2>Was sich zutrug</h2>
+  <section class="ereignis gemischt"><h3><span class="nr">I.</span> Der Steinmetz an der Mühle <span class="art">Zwiespältiges</span></h3><p>Ein Steinmetz aus der Mark hat den gesprungenen Läuferstein besehen. Sein Urteil: Die Klammern halten über den Winter, wenn der Müller langsam mahlt, aber ein neuer Läufer muss her. Einen passenden Stein schätzt er samt Fuhre auf etwa 120 S; brechen und bringen lässt er sich erst nach der Schneeschmelze. Werold hat dem Gespräch zugehört und es in Silberbach weitererzählt, ehe die Schreibstube es tun konnte. Die Leute murren weniger, seit sie wissen, woran sie sind.</p><ul class="wirk"><li><span class="pf o">●</span> Steinmühle <i>– Schätzung liegt vor, Stein noch nicht bestellt</i></li><li><span class="pf +">▲</span> Bevölkerung und Stimmung <i>– Silberbach weiß, woran es ist</i></li><li><span class="pf -">▼</span> Kasse und Finanzen <b>−10 S</b> <i>– Reise und Lohn des Steinmetzen</i></li></ul></section><section class="ereignis gut"><h3><span class="nr">II.</span> Ein Pflug für Hochfeld <span class="art">Gutes</span></h3><p>In der Burgschmiede wird an einem neuen Pflug gearbeitet; Schar und Sech sind schon geschmiedet, bis zur Peraine soll er fertig sein. Als die Hochfelder davon hörten, brachten zwei Köhler ungefragt einen Wagen Holzkohle für die Esse herauf. Hildeburg ließ ausrichten, so halte man es in Hochfeld: Wer gibt, dem wird gegeben. Der Ärger über die gezeichneten Tannen ist darüber verflogen.</p><ul class="wirk"><li><span class="pf +">▲</span> Felder und Ernte <i>– Pflug für das Frühjahr in Arbeit</i></li><li><span class="pf +">▲</span> Forst und Köhlerei <i>– Köhler versöhnt, Kohle für die Esse</i></li><li><span class="pf +">▲</span> Bevölkerung und Stimmung <i>– Hochfeld sieht, dass der Rat gehört wurde</i></li><li><span class="pf -">▼</span> Kasse und Finanzen <b>−15 S</b> <i>– Eisen für den Pflug</i></li></ul></section><section class="ereignis schlecht"><h3><span class="nr">III.</span> Wasser im zweiten Nebenstollen <span class="art">Schlechtes</span></h3><p>Die Bergleute, die den Eingang am Kaltentann im Auge behalten, melden, dass die Wasserader im zweiten Nebenstollen steigt, seit Regen und erster Schnee in den Berg sickern. Der Hauptstollen ist trocken, doch das Wasser steht im Nebenstollen nun knöcheltief. Ob die Pumpanlage, die das Gutachten verlangt, im Kostenrahmen der Kanzlei enthalten ist, steht in Eurem Schreiben an Seine Erlaucht, das noch zur Absendung bereitliegt.</p><ul class="wirk"><li><span class="pf -">▼</span> Bergbau Kaltentann <i>– Wasser steigt im Nebenstollen</i></li><li><span class="pf o">●</span> Beziehungen <i>– Frage nach der Pumpe an die Kanzlei offen</i></li><li><span class="pf o">●</span> Steinbruch (Kalkstein) <i>– die Bergleute prüfen, ob Bruchsteine zum Dämmen taugen</i></li></ul></section><section class="ereignis schlecht"><h3><span class="nr">IV.</span> Schnee auf der Weststraße <span class="art">Schlechtes</span></h3><p>Mit dem ersten Schnee sind die Wagen auf der Großen Weststraße selten geworden; an manchen Tagen zieht kein einziger Händler durch Silberbach. Der Wegzoll bringt wenig, und in der Herberge sitzen außer den drei Bergleuten kaum Gäste. Der Wirt ist dennoch versöhnt: Sein Knecht wacht nachts im Stall auf Kosten des Gutes, und das hat sich unter den Fuhrleuten herumgesprochen. Vom gestohlenen Pferd hat man nichts mehr gehört.</p><ul class="wirk"><li><span class="pf -">▼</span> Herberge und Weststraße <i>– Winterstille, wenig Wegzoll</i></li><li><span class="pf +">▲</span> Sicherheit und Wehr <i>– Nachtwache im Stall</i></li><li><span class="pf -">▼</span> Kasse und Finanzen <b>−4 S</b> <i>– Nachtwache im Stall</i></li></ul></section><section class="ereignis gut"><h3><span class="nr">V.</span> Das neue Dach im Schnee <span class="art">Gutes</span></h3><p>Der Schnee hat sich zwei Handbreit hoch auf den Rundturm gelegt, und das neue Dach trägt ihn ohne einen Tropfen. Die Waffenknechte halten ihre Übung im Burghof trotz Kälte, und zur monatlichen Aufgebotsübung kamen neun Männer durch den Schnee. Holz für die Burg ist genug eingebracht; der Windbruch vom Travia wärmt nun die Wachstube.</p><ul class="wirk"><li><span class="pf +">▲</span> Burg und Befestigung <i>– Dach hält dem Schnee stand</i></li><li><span class="pf o">●</span> Sicherheit und Wehr <i>– Aufgebot übt auch im Winter, etwas schwächer</i></li><li><span class="pf o">●</span> Forst und Köhlerei <i>– Brennholz reicht</i></li></ul></section>
+  <h2>Im Jahreskreis</h2><section class="fest"><h3>Hesindeabende</h3><p>Wenn in der Hesinde die Nächte am längsten werden, sitzt man in beiden Dörfern reihum in einer Stube beisammen; die Frauen spinnen, die Männer flicken Gerät, und wer etwas weiß, erzählt. In Hochfeld führte Hildeburg das Wort, wie es ihr zukommt, und erzählte vom letzten Herrn des alten Stammes, der jeden Winter Äpfel ins Dorf habe bringen lassen. Ob das so war, kann keiner mehr sagen, aber man sah dabei zur Burg hinauf.</p></section>
+  <h2>Was man sich erzählt</h2><p class="hinweis">Gerüchte, wahr oder nicht. Die Schreibstube verbürgt sich für keines.</p><ul class="geruechte"><li><span class="quelle">Herberge zum Silberbach:</span> Die Bergleute sagen, Wasser, das im Winter steigt, komme von weit oben im Berg. Einer meint, irgendwo im Kaltentann müsse eine alte Kammer liegen, die vollgelaufen sei.</li><li><span class="quelle">Silberbach, am Mühlbach:</span> Der Steinmetz soll beim Bier gesagt haben, so ein Läuferstein springe nicht von allein; er habe zu lange schief gelegen. Wer ihn schief gelegt hat, sagt er nicht.</li><li><span class="quelle">Hochfeld, in der Spinnstube:</span> Die alten Frauen erzählen, in Wintern mit frühem Schnee habe man früher am Kaltentann Licht im Berg gesehen. Die jungen glauben es nicht, schauen aber trotzdem hin.</li><li><span class="quelle">Weststraße:</span> Ein Fuhrmann, der als letzter vor dem Schnee durchkam, will das gestohlene Pferd mit der weißen Blesse weiter im Norden vor einem Karren gesehen haben. Wo genau, weiß er nicht mehr.</li></ul>
+</div>
+<div>
+  <h2>Stand der Bereiche</h2>
+  <table class="bereiche">
+    <tr><th>Bereich</th><th>Wirkungen</th><th>Stufe</th><th>Lage</th></tr>
+    <tr><td>Kasse und Finanzen</td><td class="pfe">▼ ▼ ▼</td><td class="stufe">◆◆◆◆◇ <small>gut ●</small></td><td>Winter bringt wenig Zoll; Reserve unberührt</td></tr><tr><td>Felder und Ernte</td><td class="pfe">▲</td><td class="stufe">◆◆◆◇◇ <small>mittel ●</small></td><td>Winterruhe; neuer Pflug für Hochfeld in Arbeit</td></tr><tr><td>Steinmühle</td><td class="pfe">●</td><td class="stufe">◆◆◇◇◇ <small>schlecht ●</small></td><td>geklammert, Schätzung für neuen Läufer liegt vor</td></tr><tr><td>Forst und Köhlerei</td><td class="pfe">▲ ●</td><td class="stufe">◆◆◆◇◇ <small>mittel ●</small></td><td>Köhler versöhnt, Brennholz reicht</td></tr><tr><td>Steinbruch (Kalkstein)</td><td class="pfe">●</td><td class="stufe">◆◆◇◇◇ <small>schlecht ●</small></td><td>brach, unter Schnee</td></tr><tr><td>Bergbau Kaltentann</td><td class="pfe">▼</td><td class="stufe">◆◆◆◇◇ <small>mittel ●</small></td><td>Wasser im Nebenstollen steigt; nicht freigegeben</td></tr><tr><td>Herberge und Weststraße</td><td class="pfe">▼</td><td class="stufe">◆◆◆◆◇ <small>gut ●</small></td><td>Winterstille, Stall bewacht</td></tr><tr><td>Burg und Befestigung</td><td class="pfe">▲</td><td class="stufe">◆◆◆◆◇ <small>gut ●</small></td><td>neues Dach trägt den Schnee</td></tr><tr><td>Sicherheit und Wehr</td><td class="pfe">▲ ●</td><td class="stufe">◆◆◆◇◇ <small>mittel ●</small></td><td>Nachtwache im Stall, Übung auch im Schnee</td></tr><tr><td>Bevölkerung und Stimmung</td><td class="pfe">▲ ▲</td><td class="stufe">◆◆◆◇◇ <small>mittel ●</small></td><td>beide Dörfer ruhiger, Hochfeld zufrieden</td></tr><tr><td>Beziehungen</td><td class="pfe">●</td><td class="stufe">◆◆◆◆◇ <small>gut ●</small></td><td>drei Schreiben an Mitspieler liegen unversandt bereit</td></tr>
+  </table>
+  <div class="legende">◆ Stufe von fünf · ▲ besser · ▼ schlechter · ● spürbar, ohne Richtung</div>
+
+  <h2>Die Kasse</h2>
+  <table class="kasse"><tbody><tr><td>Tageskraft (30 Tage zu 9 S)</td><td>+270 S</td></tr><tr><td>Bergleute im Winterquartier</td><td>−12 S</td></tr><tr><td>Ereignisse des Monats</td><td>−29 S</td></tr><tr><td>Frei verfügbar in der Hesinde</td><td>229 S</td></tr></tbody></table>
+  <div class="reserve">Barreserve des Hauses: <b>8.050 S (unverändert)</b></div>
+
+  <h2>Zu Eurem Entscheid</h2>
+  <ul class="entscheid"><li class="frage"><b>Wird der neue Mühlstein bestellt?</b><ol class="optionen"><li><b>a) Jetzt bestellen</b> ✦ – Etwa 120 S aus der Reserve, der Stein kommt nach der Schneeschmelze. Werold und Silberbach sind zufrieden, die Mühle läuft ab Peraine wieder voll.</li><li><b>b) Erst im Frühjahr entscheiden</b> – Keine Kosten jetzt. Der Steinmetz nimmt womöglich andere Aufträge an, und die Mühle bleibt länger langsam.</li><li><b>c) Gebrauchten Stein suchen</b> – Billiger, aber ungewiss. Der Wirt hört sich an der Straße um; Werold zweifelt, ob ein fremder Stein taugt.</li></ol></li><li class="frage"><b>Was geschieht mit dem Wasser im Nebenstollen?</b><ol class="optionen"><li><b>a) Abflussrinne schlagen</b> ✦ – Die drei Bergleute schlagen eine Rinne, etwa 8 S für Werkzeug. Das Wasser sinkt; gefördert wird nicht. Die Bergleute sind stolz auf die Arbeit.</li><li><b>b) Auf die Kanzlei warten</b> – Keine Kosten. Das Wasser steigt bis zur Schneeschmelze weiter. Die Frage nach der Pumpe steht im Schreiben an Seine Erlaucht.</li><li><b>c) Nebenstollen verdämmen</b> – Die Bergleute mauern den Nebenstollen mit Bruchstein zu, etwa 5 S. Das Wasser bleibt draußen, aber die Ader dort ist vorerst verschlossen.</li></ol></li><li class="frage"><b>Wie nutzt Varion die langen Hesindeabende?</b><ol class="optionen"><li><b>a) Winterschule der Schreibstube</b> ✦ – Der Schreiber lehrt Kinder aus beiden Dörfern Buchstaben und Zahlen, etwa 3 S für Kerzen und Tafeln. Werold und Hildeburg sind Euch dafür gewogen.</li><li><b>b) Erzählabend auf der Burg</b> – Hildeburg erzählt auf der Burg von den alten Herren zu Falkenstein. Sie fühlt sich geehrt, und Varion hört Geschichten seines Hauses.</li><li><b>c) Nichts Besonderes</b> – Keine Kosten. Der Winter geht still vorüber.</li></ol></li></ul>
+  <div class="legende">✦ Rat der Schreibstube</div>
+  <h2>Ausblick</h2>
+  <ul class="ausblick"><li>Die Schreiben an Seine Erlaucht (Kosten der Abstützung), an den Junker von Elzwalde (Vertragsentwurf) und an den Ritter von Markwacht (Pferdedieb) liegen weiter zur Absendung bereit.</li><li>Im Firun wird der Winter hart; Futter für das Vieh und Holz für die Dörfer sind im Auge zu behalten.</li><li>Der Pflug für Hochfeld soll bis zur Peraine fertig sein.</li></ul>
+
+  <div class="siegel">F</div>
+  <p class="schluss">Gegeben zu Falkenstein, am Ende des Monats der Hesinde, im Jahre 1053 nach dem Fall Bosparans. Hesinde schenke Euch Weisheit für die stillen Monde.</p>
+  
+  <div class="ot">⚑ Ereignisse dieser Chronik sind Vorschläge und werden erst nach Bestätigung Kanon.</div>
+</div>
+</td></tr></tbody></table>
+
+</body>
+</html>
